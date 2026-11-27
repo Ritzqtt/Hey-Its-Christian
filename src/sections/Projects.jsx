@@ -1,5 +1,30 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import ProjectGallery from "../components/ProjectGallery";
+
+function sortImagesByTrailingNumber(modules) {
+  return Object.entries(modules)
+    .sort(([pathA], [pathB]) => {
+      const numberA = Number(pathA.match(/-(\d+)\.[^.]+$/)?.[1] ?? 0);
+      const numberB = Number(pathB.match(/-(\d+)\.[^.]+$/)?.[1] ?? 0);
+      return numberA - numberB;
+    })
+    .map(([, src]) => src);
+}
+
+const enovaccImages = sortImagesByTrailingNumber(
+  import.meta.glob("../assets/images/enovacc/*.{png,jpg,jpeg,webp}", {
+    eager: true,
+    import: "default",
+  })
+);
+
+const cjfoodiesarapImages = sortImagesByTrailingNumber(
+  import.meta.glob("../assets/images/cjfoodiesarap/*.{png,jpg,jpeg,webp}", {
+    eager: true,
+    import: "default",
+  })
+);
 
 const projects = [
   {
@@ -11,6 +36,7 @@ const projects = [
     status: "In Development",
     github: "https://github.com/Ritzqtt/EnovAcc.git",
     liveUrl: "https://enovacc.vercel.app/",
+    images: enovaccImages,
   },
   {
     title: "CJFoodieSarap",
@@ -21,16 +47,11 @@ const projects = [
     status: "Completed",
     github: "https://github.com/Ritzqtt/CJFoodieSarap",
     liveUrl: "https://cjfoodiesarap.vercel.app/",
+    images: cjfoodiesarapImages,
   },
 ];
 
 const CLOSE_DURATION = 200;
-
-const VIEWPORTS = [
-  { id: "desktop", label: "Web", width: 1280 },
-  { id: "tablet", label: "Tablet", width: 768 },
-  { id: "mobile", label: "Mobile", width: 390 },
-];
 
 function statusClass(status) {
   return status === "Completed"
@@ -40,12 +61,8 @@ function statusClass(status) {
 
 function ProjectModal({ project, onClosed }) {
   const [isClosing, setIsClosing] = useState(false);
-  const [previewLoaded, setPreviewLoaded] = useState(false);
-  const [viewportId, setViewportId] = useState("desktop");
-  const [frameSize, setFrameSize] = useState({ width: 0, height: 0 });
   const closeButtonRef = useRef(null);
   const previouslyFocused = useRef(null);
-  const frameRef = useRef(null);
 
   const requestClose = useCallback(() => {
     setIsClosing(true);
@@ -80,33 +97,6 @@ function ProjectModal({ project, onClosed }) {
     };
   }, []);
 
-  useEffect(() => {
-    const element = frameRef.current;
-    if (!element) return undefined;
-
-    const update = () =>
-      setFrameSize({
-        width: element.clientWidth,
-        height: element.clientHeight,
-      });
-
-    update();
-    const observer = new ResizeObserver(update);
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [project.liveUrl]);
-
-  const viewport = VIEWPORTS.find((item) => item.id === viewportId);
-  const scale = frameSize.width
-    ? Math.min(1, frameSize.width / viewport.width)
-    : 1;
-  const iframeStyle = {
-    width: viewport.width,
-    height: frameSize.height / scale,
-    left: Math.max(0, (frameSize.width - viewport.width * scale) / 2),
-    transform: `scale(${scale})`,
-  };
-
   return createPortal(
     <div
       className={`project-modal-backdrop${isClosing ? " is-closing" : ""}`}
@@ -130,62 +120,25 @@ function ProjectModal({ project, onClosed }) {
         </button>
 
         <div className="project-modal-preview">
-          {project.liveUrl ? (
-            <>
-              <div className="project-modal-toolbar">
-                <span className="project-modal-toolbar-label">
-                  Preview
-                </span>
-                <div
-                  className="viewport-toggle"
-                  role="group"
-                  aria-label="Preview size"
-                >
-                  {VIEWPORTS.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      aria-pressed={viewportId === item.id}
-                      onClick={() => setViewportId(item.id)}
-                    >
-                      {item.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
+          <div className="project-modal-toolbar">
+            <span className="project-modal-toolbar-label">Preview</span>
+          </div>
 
-              <div className="project-modal-frame" ref={frameRef}>
-                {!previewLoaded && (
-                  <p className="project-modal-loading">Loading preview…</p>
-                )}
-                {frameSize.width > 0 && (
-                  <iframe
-                    src={project.liveUrl}
-                    title={`${project.title} website preview`}
-                    loading="lazy"
-                    sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
-                    referrerPolicy="no-referrer"
-                    style={iframeStyle}
-                    onLoad={() => setPreviewLoaded(true)}
-                  />
-                )}
-              </div>
+          <ProjectGallery
+            key={project.title}
+            images={project.images}
+            title={project.title}
+          />
 
-              <p className="project-modal-fallback">
-                Preview not loading?{" "}
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Open the live site in a new tab ↗
-                </a>
-              </p>
-            </>
-          ) : (
-            <div className="project-modal-empty">
-              <p>No live preview available for this project yet.</p>
-            </div>
+          {project.liveUrl && (
+            <a
+              className="project-gallery-live"
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open live site ↗
+            </a>
           )}
         </div>
 
