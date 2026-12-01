@@ -148,8 +148,6 @@
   color: var(--accent);
 }
 
-/* Sliding underline */
-
 .navbar-links a::after,
 .home-navigation a::after {
   content: "";
@@ -1256,8 +1254,6 @@ html[data-scroll="up"] .navbar-links a.active::after {
   outline-offset: 3px;
 }
 
-/* Left: preview */
-
 .project-modal-preview {
   display: flex;
   flex-direction: column;
@@ -1266,8 +1262,6 @@ html[data-scroll="up"] .navbar-links a.active::after {
   padding: 20px;
   border-right: 1px solid var(--border);
 }
-
-/* Slideshow gallery */
 
 .project-modal-toolbar {
   display: flex;
@@ -1489,8 +1483,6 @@ html[data-scroll="up"] .navbar-links a.active::after {
   text-align: center;
 }
 
-/* Right: information */
-
 .project-modal-info {
   display: flex;
   flex-direction: column;
@@ -1547,8 +1539,6 @@ html[data-scroll="up"] .navbar-links a.active::after {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
-
-/* Tablet */
 
 @media (max-width: 1024px) {
   .project-modal {
