@@ -182,7 +182,7 @@ function LoadingScreen({
       aria-label="Loading"
       style={{
         "--loader-background": background,
-        "--loader-chrome": isLight ? "17, 24, 20" : "255, 255, 255",
+        "--loader-chrome": isLight ? "0, 0, 0" : "255, 255, 255",
       }}
     >
       <div className="loading-screen__backdrop" aria-hidden="true" />
@@ -208,7 +208,7 @@ function LoadingScreen({
                 cy="200"
                 r="190"
               />
-              <text className="loading-screen__ring-text">
+              <text className="loading-screen__ring-text" dy="-4">
                 <textPath href="#loading-screen-text-path" startOffset="0%">
                   LOADING PORTFOLIO · CHRISTIAN BARCOMA · 2026 · LOADING
                   PORTFOLIO · CHRISTIAN BARCOMA · 2026 · LOADING PORTFOLIO ·
@@ -224,7 +224,7 @@ function LoadingScreen({
                 className="loading-screen__second-ring"
                 cx="200"
                 cy="200"
-                r="148"
+                r="145"
               />
             </g>
 
@@ -345,8 +345,8 @@ function LoadingScreen({
 
         .loading-screen__outer-ring {
           fill: none;
-          stroke: rgba(var(--loader-chrome), 0.28);
-          stroke-width: 1;
+          stroke: rgba(var(--loader-chrome), 0.95);
+          stroke-width: 1.5;
           stroke-dasharray: 1193.8;
           stroke-dashoffset: 1193.8;
           animation: loading-screen__draw-ring 1.4s
@@ -354,12 +354,11 @@ function LoadingScreen({
         }
 
         .loading-screen__ring-text {
-          fill: rgba(var(--loader-chrome), 0.35);
+          fill: rgba(var(--loader-chrome), 0.95);
           font-family: ui-monospace, SFMono-Regular, Menlo, Monaco,
             Consolas, "Liberation Mono", "Courier New", monospace;
           font-size: 8px;
           letter-spacing: 0.3em;
-          opacity: 0.35;
         }
 
         .loading-screen__second-orbit {
@@ -369,15 +368,15 @@ function LoadingScreen({
 
         .loading-screen__second-ring {
           fill: none;
-          stroke: rgba(var(--loader-chrome), 0.18);
-          stroke-width: 1;
+          stroke: rgba(var(--loader-chrome), 0.9);
+          stroke-width: 1.75;
           stroke-dasharray: 2 4;
         }
 
         .loading-screen__ticks {
           fill: none;
-          stroke: rgba(var(--loader-chrome), 0.2);
-          stroke-width: 1;
+          stroke: rgba(var(--loader-chrome), 0.9);
+          stroke-width: 2;
           animation: loading-screen__tick-pulse 3.8s ease-in-out infinite
             alternate;
         }
@@ -395,13 +394,13 @@ function LoadingScreen({
         }
 
         .loading-screen__faint-inner-ring {
-          stroke: rgba(var(--loader-chrome), 0.12);
-          stroke-width: 1;
+          stroke: rgba(var(--loader-chrome), 0.9);
+          stroke-width: 1.5;
         }
 
         .loading-screen__inner-ring {
-          stroke: rgba(var(--loader-chrome), 0.35);
-          stroke-width: 1;
+          stroke: rgba(var(--loader-chrome), 0.95);
+          stroke-width: 1.5;
         }
 
         .loading-screen__logo {
@@ -445,7 +444,7 @@ function LoadingScreen({
           flex-direction: column;
           align-items: center;
           gap: clamp(12px, 1.875vh, 15px);
-          margin-top: clamp(28px, 4.4vh, 35px);
+          margin-top: clamp(72px, 10vh, 96px);
         }
 
         .loading-screen__counter {
