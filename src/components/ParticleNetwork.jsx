@@ -24,10 +24,10 @@ function ParticleNetwork({
     if (!ctx) return;
 
     const isLight = theme === "light";
-    const color = isLight ? "16, 122, 60" : "255, 255, 255";
-    const linkAlpha = isLight ? 0.25 : 0.32;
+    const color = isLight ? "0, 0, 0" : "255, 255, 255";
+    const linkAlpha = isLight ? 0.18 : 0.32;
     const cursorAlpha = isLight ? 0.25 : 0.55;
-    const nodeAlpha = isLight ? 0.6 : 0.9;
+    const nodeAlpha = isLight ? 0.55 : 0.9;
     const lineWidth = isLight ? 1 : 0.8;
     const minRadius = isLight ? 2 : 1.5;
     const maxRadius = isLight ? 3 : 2.5;
