@@ -5,6 +5,17 @@
     <link rel="icon" type="image/svg+xml" href="/WebLogo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Christian Barcoma | Junior Developer, Philippines</title>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          document.documentElement.dataset.theme =
+            stored === "light" ? "light" : "dark";
+        } catch (error) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

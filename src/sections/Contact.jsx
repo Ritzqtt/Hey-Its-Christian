@@ -124,7 +124,6 @@ function Contact() {
     }
   };
 
-  // SUPABASE CONTACT FORM SUBMISSION
   const handleSubmit = async (event) => {
     event.preventDefault();
 
@@ -150,7 +149,6 @@ function Contact() {
       return;
     }
 
-    // Prevent repeated submissions
     if (
       Date.now() - lastSuccessfulSubmitRef.current <
       SUBMIT_INTERVAL
@@ -244,7 +242,6 @@ function Contact() {
     }
   };
 
-  // COPY EMAIL ADDRESS
   const copyEmail = async () => {
     let copySucceeded;
 
@@ -289,7 +286,6 @@ function Contact() {
     }, 1800);
   };
 
-  // SEND ANOTHER MESSAGE
   const sendAnotherMessage = () => {
     setStatus("idle");
     setRequestError("");
@@ -348,7 +344,6 @@ function Contact() {
                 </p>
 
                 <form noValidate onSubmit={handleSubmit}>
-                  {/* Honeypot spam protection */}
                   <div
                     className="contact-honeypot"
                     aria-hidden="true"
@@ -368,7 +363,6 @@ function Contact() {
                     />
                   </div>
 
-                  {/* NAME */}
                   <div className="contact-field">
                     <label htmlFor="contact-name">Name</label>
 
@@ -399,7 +393,6 @@ function Contact() {
                     )}
                   </div>
 
-                  {/* EMAIL */}
                   <div className="contact-field">
                     <label htmlFor="contact-email">Email</label>
 
@@ -431,7 +424,6 @@ function Contact() {
                     )}
                   </div>
 
-                  {/* MESSAGE */}
                   <div className="contact-field">
                     <label htmlFor="contact-message">Message</label>
 
@@ -474,7 +466,6 @@ function Contact() {
                     </div>
                   </div>
 
-                  {/* ERROR MESSAGE */}
                   {requestError && (
                     <p
                       className="contact-request-error"
@@ -484,7 +475,6 @@ function Contact() {
                     </p>
                   )}
 
-                  {/* SUBMIT BUTTON */}
                   <button
                     className="contact-submit-button"
                     type="submit"
@@ -507,7 +497,6 @@ function Contact() {
             )}
           </div>
 
-          {/* SOCIAL MEDIA PANEL */}
           <aside className="contact-social-panel">
             <h3>Find me online</h3>
 
@@ -555,7 +544,6 @@ function Contact() {
               </button>
             </div>
 
-            {/* SOCIAL LINKS */}
             <ul className="contact-social-list">
               {socialLinks.map((social) => (
                 <li key={social.name}>

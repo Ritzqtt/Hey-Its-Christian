@@ -11,10 +11,10 @@ function ParticleNetwork({
   linkDistance = 140,
   cursorRadius = 180,
   nodeSpeed = 0.35,
-  color = "255,255,255",
-  background = "#000000",
+  theme = "dark",
 }) {
   const canvasRef = useRef(null);
+  const background = theme === "light" ? "#ffffff" : "#000000";
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -22,6 +22,15 @@ function ParticleNetwork({
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+
+    const isLight = theme === "light";
+    const color = isLight ? "16, 122, 60" : "255, 255, 255";
+    const linkAlpha = isLight ? 0.25 : 0.32;
+    const cursorAlpha = isLight ? 0.25 : 0.55;
+    const nodeAlpha = isLight ? 0.6 : 0.9;
+    const lineWidth = isLight ? 1 : 0.8;
+    const minRadius = isLight ? 2 : 1.5;
+    const maxRadius = isLight ? 3 : 2.5;
 
     const motionQuery = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -56,7 +65,7 @@ function ParticleNetwork({
         driftY: Math.sin(angle) * speed,
         pullX: 0,
         pullY: 0,
-        radius: random(1.5, 2.5),
+        radius: random(minRadius, maxRadius),
       };
     };
 
@@ -115,7 +124,7 @@ function ParticleNetwork({
       // Links between nodes. Distance is compared squared to skip sqrt.
       const linkSq = linkDistance * linkDistance;
 
-      ctx.lineWidth = 0.8;
+      ctx.lineWidth = lineWidth;
 
       for (let i = 0; i < nodes.length; i += 1) {
         const a = nodes[i];
@@ -128,7 +137,7 @@ function ParticleNetwork({
 
           if (distanceSq >= linkSq) continue;
 
-          const alpha = (1 - distanceSq / linkSq) * 0.32;
+          const alpha = (1 - distanceSq / linkSq) * linkAlpha;
 
           ctx.strokeStyle = `rgba(${color}, ${alpha.toFixed(3)})`;
           ctx.beginPath();
@@ -150,7 +159,7 @@ function ParticleNetwork({
 
           if (distanceSq >= cursorSq) continue;
 
-          const alpha = (1 - distanceSq / cursorSq) * 0.55;
+          const alpha = (1 - distanceSq / cursorSq) * cursorAlpha;
 
           ctx.strokeStyle = `rgba(${color}, ${alpha.toFixed(3)})`;
           ctx.beginPath();
@@ -161,7 +170,7 @@ function ParticleNetwork({
       }
 
       // Nodes on top of the links.
-      ctx.fillStyle = `rgba(${color}, 0.9)`;
+      ctx.fillStyle = `rgba(${color}, ${nodeAlpha})`;
 
       for (let i = 0; i < nodes.length; i += 1) {
         const node = nodes[i];
@@ -358,8 +367,7 @@ function ParticleNetwork({
     linkDistance,
     cursorRadius,
     nodeSpeed,
-    color,
-    background,
+    theme,
   ]);
 
   return (

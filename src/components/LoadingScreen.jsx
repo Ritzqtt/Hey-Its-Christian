@@ -33,6 +33,7 @@ function LoadingScreen({
   minDuration = DEFAULT_MIN_DURATION,
   background = DEFAULT_BACKGROUND,
   barColor = DEFAULT_BAR_COLOR,
+  theme = "dark",
   onDone,
 }) {
   const [progress, setProgress] = useState(0);
@@ -166,6 +167,12 @@ function LoadingScreen({
   const exitClass = phase === "exiting" ? " loading-screen--exiting" : "";
   const motionClass = reduceMotion ? " loading-screen--reduced-motion" : "";
   const logoSrc = usingFallbackLogo ? FALLBACK_LOGO : logo;
+  const isLight = theme === "light";
+  const logoFilter = isLight
+    ? "brightness(0)"
+    : usingFallbackLogo
+      ? "brightness(0) invert(1)"
+      : "brightness(1)";
 
   return (
     <div
@@ -173,7 +180,10 @@ function LoadingScreen({
       role="status"
       aria-live="polite"
       aria-label="Loading"
-      style={{ "--loader-background": background }}
+      style={{
+        "--loader-background": background,
+        "--loader-chrome": isLight ? "17, 24, 20" : "255, 255, 255",
+      }}
     >
       <div className="loading-screen__backdrop" aria-hidden="true" />
 
@@ -254,9 +264,7 @@ function LoadingScreen({
             aria-hidden="true"
             draggable="false"
             style={{
-              "--loader-logo-filter": usingFallbackLogo
-                ? "brightness(0) invert(1)"
-                : "brightness(1)",
+              "--loader-logo-filter": logoFilter,
             }}
             onError={() => {
               if (!usingFallbackLogo && logo === DEFAULT_LOGO) {
@@ -337,7 +345,7 @@ function LoadingScreen({
 
         .loading-screen__outer-ring {
           fill: none;
-          stroke: rgba(255, 255, 255, 0.28);
+          stroke: rgba(var(--loader-chrome), 0.28);
           stroke-width: 1;
           stroke-dasharray: 1193.8;
           stroke-dashoffset: 1193.8;
@@ -346,7 +354,7 @@ function LoadingScreen({
         }
 
         .loading-screen__ring-text {
-          fill: rgba(255, 255, 255, 0.35);
+          fill: rgba(var(--loader-chrome), 0.35);
           font-family: ui-monospace, SFMono-Regular, Menlo, Monaco,
             Consolas, "Liberation Mono", "Courier New", monospace;
           font-size: 8px;
@@ -361,14 +369,14 @@ function LoadingScreen({
 
         .loading-screen__second-ring {
           fill: none;
-          stroke: rgba(255, 255, 255, 0.18);
+          stroke: rgba(var(--loader-chrome), 0.18);
           stroke-width: 1;
           stroke-dasharray: 2 4;
         }
 
         .loading-screen__ticks {
           fill: none;
-          stroke: rgba(255, 255, 255, 0.2);
+          stroke: rgba(var(--loader-chrome), 0.2);
           stroke-width: 1;
           animation: loading-screen__tick-pulse 3.8s ease-in-out infinite
             alternate;
@@ -387,12 +395,12 @@ function LoadingScreen({
         }
 
         .loading-screen__faint-inner-ring {
-          stroke: rgba(255, 255, 255, 0.12);
+          stroke: rgba(var(--loader-chrome), 0.12);
           stroke-width: 1;
         }
 
         .loading-screen__inner-ring {
-          stroke: rgba(255, 255, 255, 0.35);
+          stroke: rgba(var(--loader-chrome), 0.35);
           stroke-width: 1;
         }
 
@@ -420,7 +428,7 @@ function LoadingScreen({
           width: clamp(170px, 24vw, 240px);
           height: 1px;
           overflow: hidden;
-          background: rgba(255, 255, 255, 0.18);
+          background: rgba(var(--loader-chrome), 0.18);
         }
 
         .loading-screen__bar-fill {
@@ -441,7 +449,7 @@ function LoadingScreen({
         }
 
         .loading-screen__counter {
-          color: rgba(255, 255, 255, 0.6);
+          color: rgba(var(--loader-chrome), 0.6);
           font-family: ui-monospace, SFMono-Regular, Menlo, Monaco,
             Consolas, "Liberation Mono", "Courier New", monospace;
           font-size: 16px;
